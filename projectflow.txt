@@ -1,0 +1,6 @@
+-------------------------Setting up project structure---------------------------
+
+1. pip install cookiecutter
+2. cookiecutter -c v1 https://github.com/drivendata/cookiecutter-data-science
+3. Rename src.models -> src.model
+4. git add - commit - push
