@@ -4,3 +4,15 @@
 2. cookiecutter -c v1 https://github.com/drivendata/cookiecutter-data-science
 3. Rename src.models -> src.model
 4. git add - commit - push
+
+5. Go to: https://dagshub.com/dashboard
+6. Create > New Repo > Connect a repo > (Github) Connect > Select your repo > Connect
+7. Copy experiment tracking url and code snippet. (Also try: Go To MLFlow UI)
+8. pip install dagshub & mlflow
+
+9. Run the exp notebooks
+10. git add - commit - push
+
+11. dvc init
+12. create a local folder as "local_s3" (temporary work)
+13. on terminal - "dvc remote add -d mylocal local_s3"
