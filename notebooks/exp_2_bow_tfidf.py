@@ -27,7 +27,7 @@ warnings.filterwarnings("ignore")
 # ============================CONFIGURATION==================================
 
 CONFIG = {
-    "data_path" : "notebooks/data.csv",
+    "data_path" : "../notebooks/data.csv",
     "test_size" : 0.20,
     'mlflow_tracking_uri' : 'https://dagshub.com/techjaypal007/capston_project.mlflow',
     'dagshub_repo_owner' : 'techjaypal007',
