@@ -14,10 +14,8 @@
 10. git add - commit - push
 
 11. dvc init
-12. create a local folder as "local_s3" (temporary work)
-13. on terminal - "dvc remote add -d mylocal local_s3"
 
-14. Add code to below files/folders inside src dir:
+12. Add code to below files/folders inside src dir:
     - logger
     - data_ingestion.py
     - data_preprocessing.py
@@ -25,8 +23,23 @@
     - model_building.py
     - model_evaluation.py
     - register_model.py
-15. add file - dvc.yaml (till model evaluation.metrics)
-16. add file - params.yaml
-17. DVC pipeline is ready to run - dvc repro
-18. Once do - dvc status
-10. git add - commit - push
+13. add file - dvc.yaml (till model evaluation.metrics)
+14. add file - params.yaml
+15. DVC pipeline is ready to run - dvc repro
+16. Once do - dvc status
+17. git add - commit - push
+18. set the aws s3 bucket service as a dvc remote and push the data into s3 bucket.
+    on terminal - "dvc remote add -d mylocal  s3://capston-project-jaypal/capston-project"
+
+19. Create new dir - flask_app | Inside that, add rest of the files and dir
+20. pip install flask and run the app (dvc push - to push data to S3)
+
+21. pip freeze > requirements.txt
+22. Add .github/workflows/ci.yaml file
+
+23. Create key token on Dagshub for auth: Go to dagshub repo > Your settings > Tokens > Generate new token
+    >> Please make sure to save token << >> capstone_test: 54b1d67648a9b1267ef906fsdfsd8b292f779f0<<
+    >> Add this auth token to github secret&var and update on ci file
+
+
+24. Add dir "tests"&"scripts" and files within. This will contain our test related scripts for CI.
