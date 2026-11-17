@@ -73,9 +73,9 @@ def main():
         test_size = params['data_ingestion']['test_size']
         # test_size = 0.20
 
-        # df = load_data("D:/Mlops/capston_project/notebooks/data.csv")
-        s3 = s3_connection.s3_operations("bucket-name", "accesskey", "secretaccesskey")
-        df = s3.featch_file_from_s3("data.csv")
+        df = load_data("D:/Mlops/capston_project/notebooks/data.csv")
+        # s3 = s3_connection.s3_operations("bucket-name", "accesskey", "secretaccesskey")
+        # df = s3.featch_file_from_s3("data.csv")
 
         final_df = preprocess_data(df=df)
         train_data , test_data = train_test_split(final_df, test_size=test_size, random_state=42)
