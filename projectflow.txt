@@ -5,7 +5,7 @@
 3. Rename src.models -> src.model
 4. git add - commit - push
 
-5. Go to: https://dagshub.com/dashboard
+5. Go to: https://dagshub.com/da shboard
 6. Create > New Repo > Connect a repo > (Github) Connect > Select your repo > Connect
 7. Copy experiment tracking url and code snippet. (Also try: Go To MLFlow UI)
 8. pip install dagshub & mlflow
@@ -16,3 +16,17 @@
 11. dvc init
 12. create a local folder as "local_s3" (temporary work)
 13. on terminal - "dvc remote add -d mylocal local_s3"
+
+14. Add code to below files/folders inside src dir:
+    - logger
+    - data_ingestion.py
+    - data_preprocessing.py
+    - feature_engineering.py
+    - model_building.py
+    - model_evaluation.py
+    - register_model.py
+15. add file - dvc.yaml (till model evaluation.metrics)
+16. add file - params.yaml
+17. DVC pipeline is ready to run - dvc repro
+18. Once do - dvc status
+10. git add - commit - push
