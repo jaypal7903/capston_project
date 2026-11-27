@@ -27,6 +27,14 @@ jobs:
         run: |
           pip install -r requirements.txt
 
+      - name: Install DVC
+        run: |
+          pip install "dvc[s3]"
+
+      - name: Verify DVC
+        run: |
+          dvc --version
+
       - name: run pipeline
         env:
           CAPSTONE_TEST: ${{ secrets.CAPSTONE_TEST }}
