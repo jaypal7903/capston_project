@@ -9,6 +9,7 @@ import yaml
 import logging
 from src.logger import logging
 from src.connections import s3_connection
+from pathlib import Path
 
 def load_params(params_path : str) -> dict :
     """Load parameters form yaml file."""
@@ -73,7 +74,12 @@ def main():
         test_size = params['data_ingestion']['test_size']
         # test_size = 0.20
 
-        df = load_data("D:/Mlops/capston_project/notebooks/data.csv")
+        # Get project root directory
+        ROOT_DIR = Path(__file__).resolve().parents[2]
+
+        # Dataset path
+        DATA_PATH = ROOT_DIR / "notebooks" / "data.csv"
+        df = load_data(DATA_PATH)
         # s3 = s3_connection.s3_operations("bucket-name", "accesskey", "secretaccesskey")
         # df = s3.featch_file_from_s3("data.csv")
 

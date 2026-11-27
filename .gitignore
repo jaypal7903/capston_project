@@ -219,4 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-projectflow.txt
+projectflow.tx
+notebooks/
+data/

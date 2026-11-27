@@ -42,7 +42,7 @@ def apply_bow(train_df: pd.DataFrame, test_df: pd.DataFrame, max_features: int) 
     """Apply Count vectorizer to the data."""
     try:
         logging.info("Applying BOW...")
-        vectorizer = CountVectorizer(max_features=max_features)
+        vectorizer = CountVectorizer(max_features=max_features, ngram_range=(2,2))
 
         x_train = train_df['review'].values
         y_train = train_df['sentiment'].values
