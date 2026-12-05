@@ -71,15 +71,15 @@ def normalize_text(text):
 # -------------------------------------------------------------------------------------
 # Set up DagsHub credentials for MLflow tracking
 dagshub_token = os.getenv("CAPSTONE_TEST")
-if not dagshub_token :
+if not dagshub_token:
     raise EnvironmentError("CAPSTONE_TEST environment variable is not set")
 
 os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
 os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
 
 dagshub_uri = "https://dagshub.com"
-repo_owner='techjaypal007'
-repo_name='capston_project'
+repo_owner = 'techjaypal007'
+repo_name = 'capston_project'
 
 # Set up mlflow URI
 mlflow.set_tracking_uri(f'{dagshub_uri}/{repo_owner}/{repo_name}.mlflow')
@@ -90,6 +90,7 @@ mlflow.set_tracking_uri(f'{dagshub_uri}/{repo_owner}/{repo_name}.mlflow')
 # mlflow.set_tracking_uri('https://dagshub.com/techjaypal007/capston_project.mlflow')
 # dagshub.init(repo_owner='techjaypal007', repo_name='capston_project', mlflow=True)
 # -------------------------------------------------------------------------------------
+
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -115,32 +116,16 @@ PREDICTION_COUNT = Counter(
 model_name = "my_model"
 def get_latest_model_version(model_name):
     client = mlflow.MlflowClient()
-    # Get all registered model versions
-    versions = client.search_model_versions(f"name='{model_name}'")
-
-    if not versions:
-        raise ValueError(f"No registered versions found for {model_name}")
-
-    # Filter READY versions
-    ready_versions = [version for version in versions if version.status == "READY"]
-
-    if not ready_versions:
-        raise ValueError(f"No READY versions found for {model_name}")
-
-    # Select the latest version
-    latest_version = max(ready_versions,key=lambda x: int(x.version))
-    return latest_version.version
+    latest_version = client.get_latest_versions(model_name, stages=["Production"])
+    if not latest_version:
+        latest_version = client.get_latest_versions(model_name, stages=["None"])
+    return latest_version[0].version if latest_version else None
 
 model_version = get_latest_model_version(model_name)
 model_uri = f'models:/{model_name}/{model_version}'
-print(f"featching model form: {model_uri}")
+print(f"Fetching model from: {model_uri}")
 model = mlflow.pyfunc.load_model(model_uri)
-# Get the project root directory
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VECTORIZER_PATH = os.path.join(BASE_DIR, "models", "vectorizer.pkl")
-# open the vectorizer
-with open(VECTORIZER_PATH, 'rb') as file:
-    vectorizer = pickle.load(file)
+vectorizer = pickle.load(open('models/vectorizer.pkl', 'rb'))
 
 # Routes
 @app.route("/")
@@ -181,5 +166,5 @@ def metrics():
     return generate_latest(registry), 200, {"Content-Type": CONTENT_TYPE_LATEST}
 
 if __name__ == "__main__":
-    app.run(debug=True) # for local use
-    # app.run(debug=True, host="0.0.0.0", port=5000)  # Accessible from outside Docker
+    # app.run(debug=True) # for local use
+    app.run(debug=True, host="0.0.0.0", port=5000)  # Accessible from outside Docker
