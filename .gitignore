@@ -226,3 +226,4 @@ notebooks/exp_2_bow_tfidf.py
 notebooks/exp_3_lr_tfidf.py
 notebooks/IMDB.csv
 notebooks/mlflow.db
+data/
