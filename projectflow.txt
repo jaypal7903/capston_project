@@ -1,45 +1,402 @@
--------------------------Setting up project structure---------------------------
+# Sentiment Analysis | End-to-End MLOps Project
 
-1. pip install cookiecutter
-2. cookiecutter -c v1 https://github.com/drivendata/cookiecutter-data-science
-3. Rename src.models -> src.model
-4. git add - commit - push
+An end-to-end Machine Learning and NLP project that implements a complete workflow for Sentiment Analysis, from data ingestion and preprocessing to model building, evaluation, registration, and deployment.
 
-5. Go to: https://dagshub.com/da shboard
-6. Create > New Repo > Connect a repo > (Github) Connect > Select your repo > Connect
-7. Copy experiment tracking url and code snippet. (Also try: Go To MLFlow UI)
-8. pip install dagshub & mlflow
+The project integrates **DVC, MLflow, DagsHub, AWS S3, Flask, and GitHub Actions** to build a reproducible and automated Machine Learning pipeline.
 
-9. Run the exp notebooks
-10. git add - commit - push
+---
 
-11. dvc init
+## Project Overview
 
-12. Add code to below files/folders inside src dir:
-    - logger
-    - data_ingestion.py
-    - data_preprocessing.py
-    - feature_engineering.py
-    - model_building.py
-    - model_evaluation.py
-    - register_model.py
-13. add file - dvc.yaml (till model evaluation.metrics)
-14. add file - params.yaml
-15. DVC pipeline is ready to run - dvc repro
-16. Once do - dvc status
-17. git add - commit - push
-18. set the aws s3 bucket service as a dvc remote and push the data into s3 bucket.
-    on terminal - "dvc remote add -d mylocal  s3://capston-project-jaypal/capston-project"
+This project focuses on building a Sentiment Analysis system using Natural Language Processing (NLP) techniques and implementing MLOps practices to manage the complete Machine Learning lifecycle.
 
-19. Create new dir - flask_app | Inside that, add rest of the files and dir
-20. pip install flask and run the app (dvc push - to push data to S3)
+### Key Features
 
-21. pip freeze > requirements.txt
-22. Add .github/workflows/ci.yaml file
+- **Data Pipeline:** Automated data ingestion, preprocessing, and feature engineering.
+- **Machine Learning:** Model building, evaluation, and registration.
+- **Experiment Tracking:** MLflow integrated with DagsHub.
+- **Data Version Control:** DVC for pipeline management and reproducibility.
+- **Cloud Storage:** AWS S3 for storing datasets and pipeline artifacts.
+- **Model Deployment:** Flask-based web application.
+- **CI Pipeline:** GitHub Actions for automated testing and validation.
+- **Monitoring:** Prometheus integration for application metrics.
 
-23. Create key token on Dagshub for auth: Go to dagshub repo > Your settings > Tokens > Generate new token
-    >> Please make sure to save token << >> capstone_test: a36dcee71273442330cf589a95f483d39ba592ab<<
-    >> Add this auth token to github secret&var and update on ci file
+---
 
+## Technology Stack
 
-24. Add dir "tests"&"scripts" and files within. This will contain our test related scripts for CI.
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| NLP | NLTK |
+| Data Processing | NumPy, Pandas |
+| Experiment Tracking | MLflow, DagsHub |
+| Data Version Control | DVC |
+| Cloud Storage | AWS S3 |
+| Web Framework | Flask |
+| CI/CD | GitHub Actions |
+| Monitoring | Prometheus |
+| Version Control | Git & GitHub |
+
+---
+
+## Project Structure
+
+```text
+capston_project/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yaml
+│
+├── data/
+│   ├── raw/
+│   ├── interim/
+│   └── processed/
+│
+├── notebooks/
+│   └── experiments/
+│
+├── src/
+│   ├── logger/
+│   │
+│   ├── data_ingestion.py
+│   ├── data_preprocessing.py
+│   ├── feature_engineering.py
+│   ├── model_building.py
+│   ├── model_evaluation.py
+│   └── register_model.py
+│
+├── flask_app/
+│   ├── app.py
+│   ├── templates/
+│   └── static/
+│
+├── models/
+│
+├── tests/
+│   ├── test_model.py
+│   └── test_flask_app.py
+│
+├── scripts/
+│   └── promote_model.py
+│
+├── dvc.yaml
+├── dvc.lock
+├── params.yaml
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/jaypal7903/capston_project.git
+
+cd capston_project
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Cookiecutter
+
+```bash
+pip install cookiecutter
+```
+
+Initialize the project structure using the Cookiecutter template:
+
+```bash
+cookiecutter -c v1 <template-repository-url>
+```
+
+Rename the generated directory:
+
+```text
+src.models  →  src.model
+```
+
+Commit and push the initial project structure.
+
+```bash
+git add .
+git commit -m "Initial project structure"
+git push
+```
+
+### 4. Configure DagsHub and MLflow
+
+1. Visit [DagsHub](https://dagshub.com/).
+2. Navigate to the dashboard.
+3. Select **Create → New Repository**.
+4. Choose **Connect a Repository**.
+5. Connect your GitHub account.
+6. Select your project repository and connect it.
+7. Copy the MLflow experiment tracking URL and configuration code snippet.
+8. Open the MLflow UI from your DagsHub repository.
+
+Install the required packages:
+
+```bash
+pip install dagshub mlflow
+```
+
+Configure DagsHub and MLflow using the experiment tracking URL and code snippet generated by DagsHub.
+
+### 5. Run Experiment Notebooks
+
+Execute the notebooks to perform initial data exploration, preprocessing, model experimentation, and evaluation.
+
+After completing the experiments:
+
+```bash
+git add .
+git commit -m "Add ML experiments"
+git push
+```
+
+### 6. Initialize DVC
+
+Initialize Data Version Control:
+
+```bash
+dvc init
+```
+
+Implement the pipeline components inside the `src` directory:
+
+- `logger`
+- `data_ingestion.py`
+- `data_preprocessing.py`
+- `feature_engineering.py`
+- `model_building.py`
+- `model_evaluation.py`
+- `register_model.py`
+
+### 7. Configure DVC Pipeline
+
+Create the following configuration files:
+
+**dvc.yaml**
+
+Define the pipeline stages for:
+
+1. Data Ingestion
+2. Data Preprocessing
+3. Feature Engineering
+4. Model Building
+5. Model Evaluation
+
+Configure the pipeline dependencies, parameters, outputs, and evaluation metrics.
+
+**params.yaml**
+
+Store the configurable parameters used throughout the Machine Learning pipeline.
+
+Run the pipeline:
+
+```bash
+dvc repro
+```
+
+Check the pipeline status:
+
+```bash
+dvc status
+```
+
+Commit and push the changes:
+
+```bash
+git add .
+git commit -m "Add DVC pipeline"
+git push
+```
+
+### 8. Configure AWS S3 as DVC Remote Storage
+
+Create an AWS S3 bucket for storing DVC-tracked datasets and artifacts.
+
+Configure the DVC remote:
+
+```bash
+dvc remote add -d mylocal s3://capston-project-jaypal/capston-project
+```
+
+Configure AWS credentials securely in your environment.
+
+Push the DVC-tracked files to S3:
+
+```bash
+dvc push
+```
+
+### 9. Build the Flask Application
+
+Create a directory named `flask_app` and add the required application files, templates, and static resources.
+
+Install Flask:
+
+```bash
+pip install flask
+```
+
+Run the application:
+
+```bash
+python flask_app/app.py
+```
+
+Push the tracked data and artifacts to AWS S3 when required:
+
+```bash
+dvc push
+```
+
+### 10. Generate requirements.txt
+
+Generate the project dependencies:
+
+```bash
+pip freeze > requirements.txt
+```
+
+Install dependencies on another environment using:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## CI Pipeline with GitHub Actions
+
+Create the following workflow directory and file:
+
+```text
+.github/
+└── workflows/
+    └── ci.yaml
+```
+
+Configure GitHub Actions to automate project testing and validation.
+
+The CI workflow includes:
+
+- Repository checkout.
+- Python environment setup.
+- Dependency installation.
+- DVC pipeline execution.
+- Model testing.
+- Flask application testing.
+- Model promotion script execution.
+
+### Configure DagsHub Authentication
+
+1. Open your DagsHub repository.
+2. Navigate to **Your Settings → Tokens**.
+3. Generate a new access token.
+4. Save the token securely.
+5. Open your GitHub repository.
+6. Navigate to **Settings → Secrets and variables → Actions**.
+7. Create a repository secret named:
+
+```text
+CAPSTONE_TEST
+```
+
+8. Add your DagsHub authentication token as its value.
+9. Access the secret securely inside your GitHub Actions workflow.
+
+**Important:** Never hardcode authentication tokens, passwords, or secret credentials in your source code or commit them to GitHub.
+
+---
+
+## Testing and Model Management
+
+Create two additional directories:
+
+```text
+tests/
+scripts/
+```
+
+These directories contain the scripts required for automated testing and model management.
+
+### Tests
+
+- `test_model.py` – Validates model loading and model performance.
+- `test_flask_app.py` – Tests Flask application functionality.
+
+### Scripts
+
+- `promote_model.py` – Handles model promotion based on the configured model evaluation and validation workflow.
+
+---
+
+## Running the Complete Pipeline
+
+Execute the following commands to reproduce the Machine Learning pipeline:
+
+```bash
+# Run the DVC pipeline
+dvc repro
+
+# Check DVC status
+dvc status
+
+# Push tracked data to AWS S3
+dvc push
+
+# Run the Flask application
+python flask_app/app.py
+```
+
+---
+
+## Repository
+
+**GitHub:** https://github.com/jaypal7903/capston_project
+
+**Experiment Tracking:** DagsHub / MLflow
+
+---
+
+## Author
+
+**Jaypal Rathod**
+
+AI & Data Science Student | Machine Learning & MLOps Enthusiast
+
+- GitHub: https://github.com/jaypal7903
+- LinkedIn: https://linkedin.com/in/jaypal-rathod-b41b80358
+
+---
+
+## Acknowledgements
+
+Thanks to the open-source communities behind Python, Scikit-learn, DVC, MLflow, DagsHub, Flask, and other tools that support the development of this project.
